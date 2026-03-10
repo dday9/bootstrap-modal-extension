@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+	<meta name="description" content="A demonstration of the Bootstrap Form Builder" />
+	<meta name="author" content="dday9" />
+
+	<title>Bootstrap Form Builder Demo</title>
+
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" />
+</head>
+
+<body>
+    <ul class="nav justify-content-center">
+        <li class="nav-item">
+            <button id="button-alert" class="nav-link" type="button">Alert</button>
+        </li>
+        <li class="nav-item">
+            <button id="button-confirm" class="nav-link" type="button">Confirm</button>
+        </li>
+        <li class="nav-item">
+            <button id="button-prompt" class="nav-link" type="button">Prompt</button>
+        </li>
+    </ul>
+
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+	<script type="module">
+		import { alert, confirm, prompt } from '../dist/bootstrap-modal-extension.esm.js';
+		window.addEventListener('DOMContentLoaded', () => {
+			const buttonAlert = document.getElementById('button-alert');
+            buttonAlert.addEventListener('click', onButtonAlert_Click);
+
+			const buttonConfirm = document.getElementById('button-confirm');
+            buttonConfirm.addEventListener('click', onButtonConfirm_Click);
+
+			const buttonPrompt = document.getElementById('button-prompt');
+            buttonPrompt.addEventListener('click', onButtonPrompt_Click);
+		}, false);
+
+        function onButtonAlert_Click() {
+            alert('E lorem ipsum dolor, etc...', { title: 'Hello World' });
+        }
+
+        async function onButtonConfirm_Click() {
+            const confirmed = await confirm('Are you sure?', { title: 'Confirm' });
+            console.log(confirmed);
+        }
+
+        async function onButtonPrompt_Click() {
+            try {
+                const value = await prompt('What\'s my age again?', { title: 'Age', type: 'number' });
+                console.log(value);
+            } catch {
+                console.log('Cancelled prompt');
+            }
+        }
+	</script>
+</body>
+
+</html>
