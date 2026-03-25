@@ -35,6 +35,12 @@ Example:
 
 ---
 
+## CDN
+- UMD: [https://cdn.jsdelivr.net/gh/dday9/bootstrap-modal-extension@1.0.0/dist/bootstrap-modal-extension.umd.min.js](https://cdn.jsdelivr.net/gh/dday9/bootstrap-modal-extension@1.0.0/dist/bootstrap-modal-extension.umd.min.js)
+- ESM: [https://cdn.jsdelivr.net/gh/dday9/bootstrap-modal-extension@1.0.0/dist/bootstrap-modal-extension.esm.min.js](https://cdn.jsdelivr.net/gh/dday9/bootstrap-modal-extension@1.0.0/dist/bootstrap-modal-extension.esm.min.js)
+
+---
+
 # Installation
 
 This library can be used either as an **ES module** or as a **UMD script**.
